@@ -1,61 +1,112 @@
-class Parquimetro {
-  constructor(valor) {
-    this.valor = valor;
-    this.tempo = 0;
-    this.troco = 0;
-  }
+const form = document.getElementById("cadastroForm");
+const cepInput = document.getElementById("cep");
+const mensagem = document.getElementById("mensagem");
 
-  calcular() {
-    if (this.valor < 1) {
-      return { sucesso: false, mensagem: 'Valor insuficiente. Insira pelo menos R$ 1,00.' };
+const campos = [
+    "nome",
+    "email",
+    "cep",
+    "logradouro",
+    "numero",
+    "complemento",
+    "bairro",
+    "cidade",
+    "estado"
+];
+
+// Salva todos os dados do formulário no localStorage
+function salvarDados() {
+    const dados = {};
+
+    campos.forEach((campo) => {
+        dados[campo] = document.getElementById(campo).value;
+    });
+
+    localStorage.setItem("cadastroUsuario", JSON.stringify(dados));
+}
+
+// Restaura os dados salvos quando a página é carregada
+function restaurarDados() {
+    const dadosSalvos = localStorage.getItem("cadastroUsuario");
+
+    if (!dadosSalvos) return;
+
+    const dados = JSON.parse(dadosSalvos);
+
+    campos.forEach((campo) => {
+        const elemento = document.getElementById(campo);
+
+        if (dados[campo] !== undefined) {
+            elemento.value = dados[campo];
+        }
+    });
+}
+
+// Busca o endereço na API do ViaCEP
+async function buscarCep() {
+    const cep = cepInput.value.replace(/\D/g, "");
+
+    if (cep.length !== 8) return;
+
+    try {
+        const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao consultar o ViaCEP.");
+        }
+
+        const dados = await resposta.json();
+
+        if (dados.erro) {
+            mensagem.textContent = "CEP não encontrado.";
+            mensagem.className = "erro";
+            return;
+        }
+
+        document.getElementById("logradouro").value = dados.logradouro || "";
+        document.getElementById("bairro").value = dados.bairro || "";
+        document.getElementById("cidade").value = dados.localidade || "";
+        document.getElementById("estado").value = dados.uf || "";
+
+        mensagem.textContent = "Endereço preenchido automaticamente!";
+        mensagem.className = "sucesso";
+
+        salvarDados();
+    } catch (erro) {
+        mensagem.textContent = "Não foi possível consultar o CEP.";
+        mensagem.className = "erro";
+        console.error(erro);
+    }
+}
+
+// Formata o CEP enquanto o usuário digita
+cepInput.addEventListener("input", () => {
+    let cep = cepInput.value.replace(/\D/g, "").slice(0, 8);
+
+    if (cep.length > 5) {
+        cep = cep.slice(0, 5) + "-" + cep.slice(5);
     }
 
-    if (this.valor < 1.75) {
-      this.tempo = 30;
-      this.troco = this.valor - 1;
-    } else if (this.valor < 3) {
-      this.tempo = 60;
-      this.troco = this.valor - 1.75;
-    } else {
-      this.tempo = 120;
-      this.troco = this.valor - 3;
+    cepInput.value = cep;
+    salvarDados();
+
+    if (cep.replace(/\D/g, "").length === 8) {
+        buscarCep();
     }
-
-    return { sucesso: true, tempo: this.tempo, troco: this.troco };
-  }
-}
-
-const valorInput = document.getElementById('valor');
-const botao = document.getElementById('calcular');
-const resultado = document.getElementById('resultado');
-
-function moeda(valor) {
-  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
-
-function calcularParquimetro() {
-  const valor = Number(valorInput.value);
-
-  if (valorInput.value.trim() === '' || Number.isNaN(valor)) {
-    resultado.className = 'resultado erro';
-    resultado.textContent = 'Digite um valor válido.';
-    return;
-  }
-
-  const parquimetro = new Parquimetro(valor);
-  const dados = parquimetro.calcular();
-
-  if (!dados.sucesso) {
-    resultado.className = 'resultado erro';
-    resultado.textContent = dados.mensagem;
-    return;
-  }
-
-  resultado.className = 'resultado sucesso';
-  resultado.innerHTML = `<strong>Tempo:</strong> ${dados.tempo} minutos<br><strong>Troco:</strong> ${moeda(dados.troco)}`;
-}
-
-botao.addEventListener('click', calcularParquimetro);
-valorInput.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') calcularParquimetro();
 });
+
+// Salva os dados conforme o usuário digita
+form.addEventListener("input", salvarDados);
+
+// Salva o formulário ao submetê-lo
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    salvarDados();
+
+    mensagem.textContent = "Cadastro salvo com sucesso!";
+    mensagem.className = "sucesso";
+});
+
+// Restaura os dados ao abrir/recarregar a página
+document.addEventListener("DOMContentLoaded", restaurarDados);
