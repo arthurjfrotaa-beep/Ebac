@@ -3,34 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Parquímetro</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="js/app.js"></script>
+  <meta name="description" content="Agência Criativa Web: estratégia, design e tecnologia para marcas que querem crescer.">
+  <title>Agência Criativa Web | Ideias que conectam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <main class="container">
-    <section class="card">
-      <h1>🅿️ Parquímetro</h1>
-      <p>Digite o valor para calcular o tempo de permanência.</p>
+  <header class="cabecalho">
+    <div class="container nav-wrap">
+      <a class="logo" href="#inicio" aria-label="Agência Criativa Web - início">
+        <span class="logo-simbolo">✳</span><span>criativa<span class="logo-ponto">.</span></span>
+      </a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a class="menu-contato" href="#contato">Vamos conversar <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-      <table>
-        <thead>
-          <tr><th>Valor</th><th>Tempo</th></tr>
-        </thead>
-        <tbody id="tabela-tarifas"></tbody>
-      </table>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-conteudo">
+          <p class="etiqueta"><span class="ponto-verde"></span> IDEIAS GRANDES. RESULTADOSS REAIS.</p>
+          <h1>Transformamos boas ideias em <span>experiências digitais.</span></h1>
+          <p class="hero-texto">Estratégia, criatividade e tecnologia para marcas que querem se destacar no mundo digital.</p>
+          <div class="hero-acoes">
+            <a class="botao botao-escuro" href="#contato">Comece seu projeto <span>↗</span></a>
+            <a class="link-simples" href="#servicos">Conheça nossos serviços <span>↓</span></a>
+          </div>
+          <div class="hero-nota"><div class="mini-avatars"><span>A</span><span>B</span><span>C</span></div><p><strong>Marcas com propósito.</strong><br>Projetos feitos para pessoas.</p></div>
+        </div>
+        <div class="hero-imagem">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85"
+            srcset="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=480&q=80 480w,
+                    https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85 800w,
+                    https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85 1200w"
+            sizes="(max-width: 760px) 92vw, 48vw"
+            alt="Mesa de trabalho com computador e materiais de criação">
+          <div class="imagem-selo"><span>✳</span><strong>CRIATIVIDADE<br>SEM LIMITES</strong></div>
+          <div class="imagem-legenda">Do conceito à conexão.</div>
+        </div>
+      </div>
+      <div class="hero-faixa"><span>CRIAÇÃO</span><i>✳</i><span>ESTRATÉGIA</span><i>✳</i><span>TECNOLOGIA</span><i>✳</i><span>RESULTADOS</span></div>
+    </section>
 
-      <label for="valor">Valor inserido (R$)</label>
-      <input
-        type="number"
-        id="valor"
-        min="0"
-        step="0.01"
-        placeholder="Ex.: 2.50"
-      >
-      <button id="calcular" type="button">Calcular</button>
-      <div id="resultado" class="resultado" aria-live="polite"></div>
+    <section class="sobre secao" id="sobre">
+      <div class="container sobre-grid">
+        <div>
+          <p class="etiqueta">01 — QUEM SOMOS</p>
+          <h2>Mais que uma agência.<br><span>Seu próximo passo.</span></h2>
+        </div>
+        <div class="sobre-texto">
+          <p class="texto-destaque">Acreditamos que toda marca tem uma história única. Nosso trabalho é transformar essa história em uma presença digital que faça sentido.</p>
+          <p>Somos um time multidisciplinar que une pensamento estratégico, design e desenvolvimento para criar soluções bonitas, funcionais e com propósito. Trabalhamos lado a lado com nossos clientes, da primeira ideia ao último detalhe.</p>
+          <a class="link-simples" href="#contato">Vamos criar juntos <span>↗</span></a>
+        </div>
+      </div>
+      <div class="container valores">
+        <article><span>✳</span><h3>Criatividade</h3><p>Ideias originais que ajudam marcas a encontrar sua própria voz.</p></article>
+        <article><span>◎</span><h3>Colaboração</h3><p>Construímos cada projeto em parceria, com diálogo e transparência.</p></article>
+        <article><span>↗</span><h3>Impacto</h3><p>Unimos estética e estratégia para gerar resultados relevantes.</p></article>
+      </div>
+    </section>
+
+    <section class="servicos secao" id="servicos">
+      <div class="container">
+        <div class="secao-topo">
+          <div><p class="etiqueta">02 — NOSSOS SERVIÇOS</p><h2>Ideias que viram <span>soluções.</span></h2></div>
+          <p>Do primeiro rascunho à experiência final, cuidamos de cada etapa para sua marca chegar mais longe.</p>
+        </div>
+        <div class="servicos-grid">
+          <article class="servico-card">
+            <div class="servico-numero">01 / CRIAÇÃO</div><div class="servico-icone">✳</div>
+            <h3>Identidade visual</h3><p>Marcas com personalidade, consistência e uma linguagem visual que fica na memória.</p><a href="#contato" aria-label="Saiba mais sobre identidade visual">↗</a>
+          </article>
+          <article class="servico-card">
+            <div class="servico-numero">02 / SITES</div><div class="servico-icone">⌘</div>
+            <h3>Criação de sites</h3><p>Sites modernos, responsivos e intuitivos, pensados para encantar e funcionar.</p><a href="#contato" aria-label="Saiba mais sobre criação de sites">↗</a>
+          </article>
+          <article class="servico-card">
+            <div class="servico-numero">03 / DIVULGAÇÃO</div><div class="servico-icone">▤</div>
+            <h3>Marketing digital</h3><p>Conteúdo e estratégia para aproximar sua marca das pessoas certas.</p><a href="#contato" aria-label="Saiba mais sobre marketing digital">↗</a>
+          </article>
+          <article class="servico-card">
+            <div class="servico-numero">04 / EXPERIÊNCIA</div><div class="servico-icone">◉</div>
+            <h3>Experiência e interface</h3><p>Interfaces digitais simples e agradáveis, sempre colocando as pessoas no centro.</p><a href="#contato" aria-label="Saiba mais sobre experiência e interface">↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="depoimentos secao" id="depoimentos">
+      <div class="container depoimento-grid">
+        <div><p class="etiqueta">03 — QUEM CONFIA</p><h2>Parcerias que<br><span>inspiram.</span></h2><p class="depoimento-intro">O melhor resultado é ver nossos clientes crescendo com projetos que fazem a diferença.</p></div>
+        <div class="depoimento-card">
+          <div class="aspas">“</div>
+          <blockquote>A equipe entendeu nossa essência desde a primeira conversa. O resultado ficou muito além do que imaginávamos: uma marca forte, atual e com a nossa cara.</blockquote>
+          <div class="cliente"><div class="cliente-avatar">MC</div><div><strong>Mariana Costa</strong><span>Fundadora · Estúdio Aurora</span></div></div>
+          <div class="depoimento-controle"><span>01 <i></i> 03</span><span>✳</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato secao" id="contato">
+      <div class="container contato-grid">
+        <div class="contato-info">
+          <p class="etiqueta">04 — TIRE SUA IDEIA DO PAPEL</p>
+          <h2>Vamos fazer algo <span>incrível?</span></h2>
+          <p>Conte um pouco sobre o que você está imaginando. A gente adora começar boas conversas.</p>
+          <div class="contato-dados"><div><span>CORREIO ELETRÔNICO</span><a href="mailto:oi@agenciacriativaweb.com">oi@agenciacriativaweb.com</a></div><div><span>TELEFONE</span><a href="tel:+5585999990000">(85) 99999-0000</a></div><div><span>ONDE ESTAMOS</span><p>Fortaleza, Ceará · Brasil</p></div></div>
+        </div>
+        <form class="formulario" action="#" method="post">
+          <label for="nome">Seu nome</label><input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?" required>
+          <label for="email">Seu e-mail</label><input id="email" name="email" type="email" placeholder="voce@email.com" required>
+          <label for="mensagem">Sua mensagem</label><textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre seu projeto..." required></textarea>
+          <button class="botao botao-verde" type="submit">Enviar mensagem <span>↗</span></button>
+          <p class="form-aviso" aria-live="polite">Este formulário é demonstrativo e não envia dados para um servidor.</p>
+        </form>
+      </div>
     </section>
   </main>
+
+  <footer class="rodape">
+    <div class="container rodape-topo"><a class="logo logo-clara" href="#inicio"><span class="logo-simbolo">✳</span><span>criativa<span class="logo-ponto">.</span></span></a><p>Boas ideias merecem ganhar o mundo.</p><a href="#inicio" class="voltar-topo">VOLTAR AO INÍCIO ↑</a></div>
+    <div class="container rodape-base"><span>© 2026 Agência Criativa Web. Projeto fictício.</span><span>Criado com intenção e criatividade.</span></div>
+  </footer>
 </body>
 </html>
